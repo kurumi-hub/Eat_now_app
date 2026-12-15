@@ -9,12 +9,10 @@ import {
   Button,
   Checkbox,
   CircularProgress,
-  Divider,
   FormControl,
   FormControlLabel,
   FormHelperText,
   InputAdornment,
-  Snackbar,
   Stack,
   TextField,
   Typography,
@@ -25,19 +23,12 @@ import {
   useMemo,
   useState,
   type FormEvent,
-  type SyntheticEvent,
 } from "react";
 
 import { signup } from "@/app/auth/actions";
 import { validateRegisterValues, type RegisterField } from "@/utils/validation";
 
-import OAuthButtons from "./OAuthButtons";
 import PasswordField from "./PasswordField";
-
-type SnackbarState = {
-  open: boolean;
-  message: string;
-};
 
 const initialValues = {
   fullName: "",
@@ -53,10 +44,6 @@ export default function RegisterForm() {
   const [values, setValues] = useState(initialValues);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [didSubmit, setDidSubmit] = useState(false);
-  const [snackbar, setSnackbar] = useState<SnackbarState>({
-    open: false,
-    message: "",
-  });
 
   const validation = useMemo(() => validateRegisterValues(values), [values]);
 
@@ -93,24 +80,6 @@ export default function RegisterForm() {
     }
   };
 
-  const handleOAuthPlaceholder = () => {
-    setSnackbar({
-      open: true,
-      message: "Đăng ký mạng xã hội đang được hoàn thiện.",
-    });
-  };
-
-  const handleSnackbarClose = (
-    _event?: SyntheticEvent | Event,
-    reason?: string
-  ) => {
-    if (reason === "clickaway") {
-      return;
-    }
-
-    setSnackbar((current) => ({ ...current, open: false }));
-  };
-
   return (
     <>
       <Box
@@ -129,17 +98,6 @@ export default function RegisterForm() {
               Đăng ký để đặt món và theo dõi đơn hàng dễ dàng hơn.
             </Typography>
           </Box>
-
-          <OAuthButtons
-            providers={["Google", "Facebook"]}
-            onPlaceholder={handleOAuthPlaceholder}
-          />
-
-          <Divider>
-            <Typography variant="caption" color="text.secondary">
-              Hoặc đăng ký bằng email
-            </Typography>
-          </Divider>
 
           {state?.error ? <Alert severity="error">{state.error}</Alert> : null}
 
@@ -242,9 +200,23 @@ export default function RegisterForm() {
               label={
                 <Typography variant="body2">
                   Tôi đồng ý với{" "}
-                  <span className="auth-inline-link">Điều khoản Dịch vụ</span>{" "}
+                  <NextLink
+                    className="auth-text-link"
+                    href="/terms"
+                    target="_blank"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    Điều khoản Dịch vụ
+                  </NextLink>{" "}
                   và{" "}
-                  <span className="auth-inline-link">Chính sách Bảo mật</span>{" "}
+                  <NextLink
+                    className="auth-text-link"
+                    href="/privacy"
+                    target="_blank"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    Chính sách Bảo mật
+                  </NextLink>{" "}
                   của EatNow.
                 </Typography>
               }
@@ -272,17 +244,6 @@ export default function RegisterForm() {
           </Typography>
         </Stack>
       </Box>
-
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={2600}
-        onClose={handleSnackbarClose}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      >
-        <Alert severity="info" variant="filled" onClose={handleSnackbarClose}>
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
     </>
   );
 }

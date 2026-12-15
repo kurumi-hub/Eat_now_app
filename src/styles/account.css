@@ -281,10 +281,10 @@
 .profile-readonly-value,
 .profile-edit-field .MuiOutlinedInput-root {
   min-height: 56px;
-  border: 1px solid #ddc1b4;
+  border: 1px solid var(--eatnow-border-strong);
   border-radius: 16px;
-  color: #3b2016;
-  background: #e8e8ea;
+  color: var(--eatnow-text-primary);
+  background: var(--eatnow-surface-subtle);
   font-size: 16px;
   line-height: 24px;
 }
@@ -299,12 +299,12 @@
 
 .profile-readonly-value svg {
   flex: 0 0 auto;
-  color: #8a7267;
+  color: var(--eatnow-text-secondary);
   font-size: 22px;
 }
 
 .profile-edit-field .MuiOutlinedInput-root {
-  background: #fffdfc;
+  background: var(--eatnow-input-bg);
 }
 
 .profile-edit-field .MuiOutlinedInput-notchedOutline {
@@ -313,7 +313,7 @@
 
 .profile-edit-field .MuiOutlinedInput-input {
   padding: 15px 18px;
-  color: #3b2016;
+  color: var(--eatnow-text-primary);
   font-size: 16px;
   line-height: 24px;
 }
@@ -505,7 +505,7 @@ html[data-theme="dark"] .settings-save-bar { border-color: var(--eatnow-border);
 .seller-form input, .seller-form textarea { box-sizing: border-box; width: 100%; border: 1px solid #dfe3e8; border-radius: 12px; padding: 11px 13px; background: white; color: #20242a; font: inherit; }
 .seller-form input:disabled, .seller-form textarea:disabled { background: #f7f7f8; color: #6c737d; }
 .seller-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.seller-actions button { border: 0; border-radius: 10px; padding: 10px 15px; background: var(--color-primary, #ff6b35); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.seller-actions button { border: 0; border-radius: 10px; padding: 10px 15px; background: var(--eatnow-primary); color: var(--eatnow-on-primary); font: inherit; font-weight: 700; cursor: pointer; }
 .seller-actions button.secondary { border: 1px solid #d9dde3; background: white; color: #505761; }
 .seller-actions button:disabled { cursor: wait; opacity: .6; }
 .account-inline-notice { padding: 12px 14px; border-radius: 12px; background: #eaf6ff; color: #175f8c; }
@@ -519,11 +519,11 @@ html[data-theme="dark"] .settings-save-bar { border-color: var(--eatnow-border);
 .seller-application-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-color: #ffd9c6; background: linear-gradient(135deg, #fffaf7, #fff3eb); }
 .seller-application-cta h2 { margin-bottom: 5px; }
 .seller-application-cta span, .seller-application-summary > p { color: #6f7680; line-height: 1.55; }
-.seller-application-cta button { flex: 0 0 auto; border: 0; border-radius: 11px; padding: 11px 16px; background: var(--color-primary, #ff6b35); color: white; font: inherit; font-weight: 750; cursor: pointer; }
+.seller-application-cta button { flex: 0 0 auto; border: 0; border-radius: 11px; padding: 11px 16px; background: var(--eatnow-primary); color: var(--eatnow-on-primary); font: inherit; font-weight: 750; cursor: pointer; }
 .seller-application-summary > p { margin: 0; }
 .seller-timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .seller-timeline li { position: relative; display: grid; gap: 3px; margin-left: 7px; padding: 0 0 18px 24px; border-left: 2px solid #eceef1; }
-.seller-timeline li::before { content: ""; position: absolute; top: 3px; left: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-primary, #ff6b35); }
+.seller-timeline li::before { content: ""; position: absolute; top: 3px; left: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--eatnow-primary); }
 .seller-timeline span, .seller-timeline p { color: #707781; font-size: 13px; }
 .seller-timeline p { margin: 4px 0 0; }
 

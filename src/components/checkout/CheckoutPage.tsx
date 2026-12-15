@@ -4,6 +4,7 @@ import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalance
 import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined";
 import NotesOutlinedIcon from "@mui/icons-material/NotesOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
@@ -12,7 +13,16 @@ import RadioButtonUncheckedRoundedIcon from "@mui/icons-material/RadioButtonUnch
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import RestaurantMenuOutlinedIcon from "@mui/icons-material/RestaurantMenuOutlined";
-import { Alert, Button, CircularProgress } from "@mui/material";
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+} from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -76,7 +86,7 @@ function voucherBenefit(voucher: CheckoutVoucher) {
 function voucherScope(voucher: CheckoutVoucher) {
   if (voucher.targetScope === "system") return "Toàn hệ thống";
   if (voucher.targetScope === "restaurant") return "Nhà hàng này";
-  if (voucher.targetScope === "category") return "Category phù hợp";
+  if (voucher.targetScope === "category") return "Danh mục phù hợp";
   return "Món được chọn";
 }
 
@@ -104,6 +114,7 @@ export default function CheckoutPage({ user, addresses, initialAddressId }: Chec
   const [vouchers, setVouchers] = useState<CheckoutVoucher[]>([]);
   const [voucherError, setVoucherError] = useState("");
   const [isLoadingVouchers, setIsLoadingVouchers] = useState(false);
+  const [voucherDialogOpen, setVoucherDialogOpen] = useState(false);
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "vnpay">("cod");
   const [note, setNote] = useState("");
@@ -130,6 +141,29 @@ export default function CheckoutPage({ user, addresses, initialAddressId }: Chec
   const selectVoucher = useCallback((slot: VoucherSlot, code: string) => {
     setVoucherCodes((current) => ({ ...current, [slot]: code || undefined }));
   }, []);
+
+  const selectedVoucherEntries = useMemo(
+    () =>
+      (
+        [
+          ["restaurant", "Nhà hàng", voucherCodes.restaurant],
+          ["platform", "EatNow", voucherCodes.platform],
+          ["shipping", "Vận chuyển", voucherCodes.shipping],
+        ] as Array<[VoucherSlot, string, string | undefined]>
+      ).filter((entry): entry is [VoucherSlot, string, string] => Boolean(entry[2])),
+    [voucherCodes]
+  );
+
+  const invalidVoucherMessages = useMemo(() => {
+    const messages: string[] = [];
+    for (const [slot, label, code] of selectedVoucherEntries) {
+      const slotPreview = preview?.vouchers?.[slot];
+      if (slotPreview && !slotPreview.valid) {
+        messages.push(`${label} (${code}): ${slotPreview.reason || "Không hợp lệ"}`);
+      }
+    }
+    return messages;
+  }, [preview?.vouchers, selectedVoucherEntries]);
 
   useEffect(() => {
     if (!cartReady || !foodIdsKey) return;
@@ -252,11 +286,50 @@ export default function CheckoutPage({ user, addresses, initialAddressId }: Chec
               {isLoadingVouchers && <div className="order-inline-loading"><CircularProgress size={18} /> Đang tải voucher phù hợp...</div>}
               {voucherError && <Alert severity="error">{voucherError}</Alert>}
               {!isLoadingVouchers && !voucherError && (
-                <div className="order-voucher-groups">
-                  <VoucherGroup slot="restaurant" title="Ưu đãi của nhà hàng" description="Giảm trên tiền món, ngân sách do nhà hàng chịu." vouchers={vouchersBySlot.restaurant} selectedCode={voucherCodes.restaurant ?? ""} preview={preview?.vouchers?.restaurant} onSelect={selectVoucher} />
-                  <VoucherGroup slot="platform" title="Ưu đãi EatNow" description="Mã giảm tiền món do nền tảng phát hành." vouchers={vouchersBySlot.platform} selectedCode={voucherCodes.platform ?? ""} preview={preview?.vouchers?.platform} onSelect={selectVoucher} />
-                  <VoucherGroup slot="shipping" title="Ưu đãi vận chuyển" description="Giảm riêng trên phí giao hàng thực tế." vouchers={vouchersBySlot.shipping} selectedCode={voucherCodes.shipping ?? ""} preview={preview?.vouchers?.shipping} onSelect={selectVoucher} />
+                <div className="order-voucher-trigger">
+                  <div className="order-voucher-trigger__info">
+                    <strong>
+                      {selectedVoucherEntries.length > 0
+                        ? `Đã chọn ${selectedVoucherEntries.length}/3 nhóm ưu đãi`
+                        : vouchers.length > 0
+                          ? `Có ${vouchers.length} voucher khả dụng cho đơn này`
+                          : "Hiện chưa có voucher khả dụng cho đơn này"}
+                    </strong>
+                    <span>
+                      {selectedVoucherEntries.length > 0
+                        ? (preview?.discount_amount ?? 0) > 0
+                          ? `Tiết kiệm ${formatCurrency(preview?.discount_amount ?? 0)} từ voucher.`
+                          : "Có thể kết hợp tối đa 1 mã nhà hàng, 1 mã EatNow và 1 mã vận chuyển."
+                        : "Hỗ trợ kết hợp tối đa 3 nhóm: Nhà hàng, EatNow và Vận chuyển."}
+                    </span>
+                    {selectedVoucherEntries.length > 0 && (
+                      <div className="order-voucher-pills">
+                        {selectedVoucherEntries.map(([slot, label, code]) => (
+                          <span className="order-voucher-pill" key={slot}>
+                            <b>{label}:</b> {code}
+                            <button
+                              type="button"
+                              aria-label={`Bỏ mã ${code}`}
+                              onClick={() => selectVoucher(slot, "")}
+                            >
+                              ×
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <Button
+                    variant="outlined"
+                    onClick={() => setVoucherDialogOpen(true)}
+                    disabled={vouchers.length === 0 && selectedVoucherEntries.length === 0}
+                  >
+                    {selectedVoucherEntries.length > 0 ? "Đổi voucher" : "Chọn voucher"}
+                  </Button>
                 </div>
+              )}
+              {invalidVoucherMessages.length > 0 && (
+                <Alert severity="warning">{invalidVoucherMessages.join(" · ")}</Alert>
               )}
             </section>
 
@@ -301,6 +374,47 @@ export default function CheckoutPage({ user, addresses, initialAddressId }: Chec
           </aside>
         </div>
       </main>
+
+      <Dialog
+        open={voucherDialogOpen}
+        onClose={() => setVoucherDialogOpen(false)}
+        fullWidth
+        maxWidth="md"
+        aria-labelledby="checkout-voucher-dialog-title"
+      >
+        <DialogTitle
+          id="checkout-voucher-dialog-title"
+          sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}
+        >
+          <span>Chọn ưu đãi cho đơn hàng</span>
+          <IconButton
+            size="small"
+            aria-label="Đóng hộp thoại chọn voucher"
+            onClick={() => setVoucherDialogOpen(false)}
+          >
+            <CloseOutlinedIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent dividers>
+          <div className="order-voucher-groups">
+            <VoucherGroup slot="restaurant" title="Ưu đãi của nhà hàng" description="Giảm trên tiền món, ngân sách do nhà hàng chịu." vouchers={vouchersBySlot.restaurant} selectedCode={voucherCodes.restaurant ?? ""} preview={preview?.vouchers?.restaurant} onSelect={selectVoucher} />
+            <VoucherGroup slot="platform" title="Ưu đãi EatNow" description="Mã giảm tiền món do nền tảng phát hành." vouchers={vouchersBySlot.platform} selectedCode={voucherCodes.platform ?? ""} preview={preview?.vouchers?.platform} onSelect={selectVoucher} />
+            <VoucherGroup slot="shipping" title="Ưu đãi vận chuyển" description="Giảm riêng trên phí giao hàng thực tế." vouchers={vouchersBySlot.shipping} selectedCode={voucherCodes.shipping ?? ""} preview={preview?.vouchers?.shipping} onSelect={selectVoucher} />
+          </div>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, py: 2, justifyContent: "space-between" }}>
+          <Button
+            color="secondary"
+            disabled={selectedVoucherEntries.length === 0}
+            onClick={() => setVoucherCodes({})}
+          >
+            Bỏ chọn tất cả
+          </Button>
+          <Button variant="contained" onClick={() => setVoucherDialogOpen(false)}>
+            Áp dụng ({selectedVoucherEntries.length})
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       <CheckoutAddressDialog open={addressDialogOpen} onClose={handleCloseAddressDialog} onCreated={handleAddressCreated} />
     </div>
@@ -378,7 +492,27 @@ function PaymentOption({ value, selected, title, description, icon, onSelect }: 
 }
 
 function OrderPricing({ preview }: { preview: NonNullable<PreviewState> }) {
-  return <><div className="order-summary-rows">{(preview.flash_sale_discount_amount ?? 0) > 0 && <PriceRow label="Giá gốc món" value={formatCurrency(preview.original_subtotal ?? preview.subtotal)} />}<PriceRow label="Tạm tính sau Flash Sale" value={formatCurrency(preview.subtotal)} />{(preview.flash_sale_discount_amount ?? 0) > 0 && <PriceRow label="Bạn tiết kiệm từ Flash Sale" value={`-${formatCurrency(preview.flash_sale_discount_amount ?? 0)}`} discount />}<PriceRow label="Phí giao hàng" value={formatCurrency(preview.shipping_fee)} />{(preview.restaurant_discount_amount ?? 0) > 0 && <PriceRow label="Voucher nhà hàng" value={`-${formatCurrency(preview.restaurant_discount_amount ?? 0)}`} discount />}{(preview.platform_discount_amount ?? 0) > 0 && <PriceRow label="Voucher EatNow" value={`-${formatCurrency(preview.platform_discount_amount ?? 0)}`} discount />}{(preview.shipping_discount_amount ?? 0) > 0 && <PriceRow label="Voucher vận chuyển" value={`-${formatCurrency(preview.shipping_discount_amount ?? 0)}`} discount />}{preview.discount_amount > 0 && preview.restaurant_discount_amount === undefined && <PriceRow label="Giảm giá" value={`-${formatCurrency(preview.discount_amount)}`} discount />}{(preview.customer_fee_amount ?? 0) > 0 && <PriceRow label="Phí dịch vụ và phụ phí" value={formatCurrency(preview.customer_fee_amount ?? 0)} />}{(preview.tax_amount ?? 0) > 0 && <PriceRow label={(preview.tax_added_amount ?? 0) > 0 ? "Thuế" : "Thuế đã bao gồm"} value={formatCurrency(preview.tax_amount ?? 0)} />}</div><div className="order-summary-total"><span>Tổng cộng</span><strong>{formatCurrency(preview.total_price)}</strong></div></>;
+  const hasFlashSaleDiscount = (preview.flash_sale_discount_amount ?? 0) > 0;
+  return (
+    <>
+      <div className="order-summary-rows">
+        {hasFlashSaleDiscount && <PriceRow label="Giá gốc món" value={formatCurrency(preview.original_subtotal ?? preview.subtotal)} />}
+        <PriceRow label={hasFlashSaleDiscount ? "Tạm tính sau Flash Sale" : "Tạm tính"} value={formatCurrency(preview.subtotal)} />
+        {hasFlashSaleDiscount && <PriceRow label="Bạn tiết kiệm từ Flash Sale" value={`-${formatCurrency(preview.flash_sale_discount_amount ?? 0)}`} discount />}
+        <PriceRow label="Phí giao hàng" value={formatCurrency(preview.shipping_fee)} />
+        {(preview.restaurant_discount_amount ?? 0) > 0 && <PriceRow label="Voucher nhà hàng" value={`-${formatCurrency(preview.restaurant_discount_amount ?? 0)}`} discount />}
+        {(preview.platform_discount_amount ?? 0) > 0 && <PriceRow label="Voucher EatNow" value={`-${formatCurrency(preview.platform_discount_amount ?? 0)}`} discount />}
+        {(preview.shipping_discount_amount ?? 0) > 0 && <PriceRow label="Voucher vận chuyển" value={`-${formatCurrency(preview.shipping_discount_amount ?? 0)}`} discount />}
+        {preview.discount_amount > 0 && preview.restaurant_discount_amount === undefined && <PriceRow label="Giảm giá" value={`-${formatCurrency(preview.discount_amount)}`} discount />}
+        {(preview.customer_fee_amount ?? 0) > 0 && <PriceRow label="Phí dịch vụ và phụ phí" value={formatCurrency(preview.customer_fee_amount ?? 0)} />}
+        {(preview.tax_amount ?? 0) > 0 && <PriceRow label={(preview.tax_added_amount ?? 0) > 0 ? "Thuế" : "Thuế đã bao gồm"} value={formatCurrency(preview.tax_amount ?? 0)} />}
+      </div>
+      <div className="order-summary-total">
+        <span>Tổng cộng</span>
+        <strong>{formatCurrency(preview.total_price)}</strong>
+      </div>
+    </>
+  );
 }
 
 function PriceRow({ label, value, discount }: { label: string; value: string; discount?: boolean }) {

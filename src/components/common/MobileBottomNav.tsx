@@ -2,6 +2,7 @@
 
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import ExploreOutlinedIcon from "@mui/icons-material/ExploreOutlined";
+import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,6 +20,12 @@ export default function MobileBottomNav({ user }: { user: PublicUser | null }) {
         pathname === "/restaurants" ||
         pathname.startsWith("/restaurants/"),
       icon: <ExploreOutlinedIcon />,
+    },
+    {
+      label: "Ưu đãi",
+      href: "/vouchers",
+      active: pathname === "/vouchers" || pathname.startsWith("/vouchers/"),
+      icon: <LocalOfferOutlinedIcon />,
     },
     {
       label: "Đơn hàng",

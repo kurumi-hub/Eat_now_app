@@ -133,7 +133,14 @@ export default function HomePage({
                   </p>
                 </div>
               </Link>
-            )) : <div className="home-restaurant-empty">Chưa có nhà hàng đã xuất bản kèm ảnh thật.</div>}
+            )) : (
+              <div className="home-restaurant-empty">
+                <p style={{ margin: "0 0 12px" }}>Hiện chưa có nhà hàng nổi bật trong khu vực này.</p>
+                <Link href="/restaurants" className="home-section__all-link">
+                  Khám phá tất cả nhà hàng
+                </Link>
+              </div>
+            )}
           </div>
         </section>
 
@@ -141,7 +148,11 @@ export default function HomePage({
           <h2>Món Ngon Gần Bạn</h2>
           <div className="home-food-grid">
             {nearbyFoods.map((food) => (
-              <article className="home-food-card" key={food.name}>
+              <Link
+                className="home-food-card"
+                href={`/restaurants?q=${encodeURIComponent(food.name)}`}
+                key={food.name}
+              >
                 <div className="home-food-card__media">
                   <Image
                     src={food.image}
@@ -151,7 +162,7 @@ export default function HomePage({
                   />
                 </div>
                 <h3>{food.name}</h3>
-              </article>
+              </Link>
             ))}
           </div>
         </section>

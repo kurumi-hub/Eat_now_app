@@ -89,7 +89,7 @@ export default function CartPage({ user }: CartPageProps) {
             <ShoppingCartOutlinedIcon />
             <h2>Giỏ hàng đang trống</h2>
             <p>Khám phá các nhà hàng và thêm món bạn yêu thích vào giỏ nhé.</p>
-            <Button className="cart-checkout-button" component={Link} href="/" variant="contained">Khám phá nhà hàng</Button>
+            <Button className="cart-checkout-button" component={Link} href="/restaurants" variant="contained">Khám phá nhà hàng</Button>
           </section>
         ) : (
           <div className="cart-layout">

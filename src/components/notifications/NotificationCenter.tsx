@@ -52,7 +52,7 @@ export default function NotificationCenter({ user }: { user: PublicUser }) {
       p_before: null,
     });
     if (rpcError) {
-      setError("Không thể tải thông báo. Hãy kiểm tra SQL 46 và kết nối Realtime.");
+      setError("Không thể tải thông báo lúc này. Vui lòng thử lại sau giây lát.");
       return;
     }
     const response = data && typeof data === "object" && !Array.isArray(data)

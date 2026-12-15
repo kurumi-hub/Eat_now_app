@@ -6,8 +6,7 @@
   place-items: center;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at top left, rgba(255, 184, 77, 0.18), transparent 34%),
-    linear-gradient(120deg, rgba(255, 248, 244, 0.92), rgba(255, 255, 255, 0.86)),
+    radial-gradient(circle at top left, rgba(255, 184, 77, 0.16), transparent 36%),
     var(--eatnow-background);
 }
 
@@ -18,7 +17,7 @@
   display: grid;
   grid-template-columns: minmax(360px, 0.93fr) minmax(430px, 1fr);
   overflow: hidden;
-  border: 1px solid rgba(234, 223, 216, 0.76);
+  border: 1px solid var(--eatnow-border);
   border-radius: var(--eatnow-radius-dialog);
   background: var(--eatnow-surface);
   box-shadow: var(--eatnow-shadow-3);
@@ -107,6 +106,7 @@
   max-width: 390px;
   margin: 28px 0 0;
   color: #ffffff;
+  font-family: var(--font-baloo), var(--font-be-vietnam), sans-serif;
   font-size: 28px;
   line-height: 36px;
   font-weight: 800;
@@ -156,6 +156,39 @@
   width: 100%;
 }
 
+.auth-form .MuiOutlinedInput-root {
+  background-color: var(--eatnow-input-bg);
+  color: var(--eatnow-text-primary);
+}
+
+.auth-form .MuiOutlinedInput-notchedOutline {
+  border-color: var(--eatnow-border-strong);
+}
+
+.auth-form .MuiInputBase-input {
+  color: var(--eatnow-text-primary);
+}
+
+.auth-form .MuiInputBase-input::placeholder {
+  color: var(--eatnow-text-secondary);
+  opacity: 0.85;
+}
+
+.auth-form .MuiInputLabel-root {
+  color: var(--eatnow-text-secondary);
+}
+
+.auth-form .MuiInputLabel-root.MuiInputLabel-shrink {
+  padding-inline: 4px;
+  border-radius: 4px;
+  background-color: var(--eatnow-surface);
+}
+
+.auth-form .MuiInputAdornment-root,
+.auth-form .MuiInputAdornment-root svg {
+  color: var(--eatnow-text-secondary);
+}
+
 .auth-form .MuiFormHelperText-root {
   min-height: 18px;
   margin: 6px 0 0;
@@ -170,6 +203,7 @@
 .auth-title {
   margin: 0 0 8px;
   color: var(--eatnow-text-primary);
+  font-family: var(--font-baloo), var(--font-be-vietnam), sans-serif;
   font-size: 32px;
   line-height: 40px;
   font-weight: 800;
@@ -239,19 +273,19 @@
 }
 
 .auth-inline-link {
-  color: var(--eatnow-primary-dark);
+  color: var(--eatnow-primary);
   font-weight: 700;
 }
 
 .auth-text-link {
-  color: var(--eatnow-primary-dark);
+  color: var(--eatnow-primary);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .auth-text-link:hover {
-  color: var(--eatnow-primary);
+  color: var(--eatnow-primary-dark);
 }
 
 .auth-back-link {
@@ -278,10 +312,10 @@
   justify-content: center;
   border-radius: var(--eatnow-radius-control);
   background: var(--eatnow-primary);
-  color: #ffffff;
+  color: var(--eatnow-on-primary);
   font-weight: 700;
   text-align: center;
-  box-shadow: 0 12px 26px rgba(217, 71, 32, 0.18);
+  box-shadow: 0 12px 26px rgba(198, 58, 20, 0.18);
 }
 
 .auth-button-link:hover {
@@ -315,7 +349,7 @@
   border: 1.5px solid var(--eatnow-border);
   border-radius: 12px;
   outline: none;
-  background: #ffffff;
+  background: var(--eatnow-input-bg);
   color: var(--eatnow-text-primary);
   font: inherit;
   font-size: 21px;
@@ -366,8 +400,8 @@
 }
 
 .auth-status-icon--success {
-  background: rgba(46, 125, 50, 0.1);
-  color: #2e7d32;
+  background: var(--eatnow-success-soft);
+  color: var(--eatnow-success);
 }
 
 .auth-otp-actions {
@@ -480,12 +514,14 @@
   .auth-form .MuiOutlinedInput-root {
     min-height: 50px;
     border-radius: 12px;
-    background: #ffffff;
+    background: var(--eatnow-input-bg);
   }
 
   .auth-form .MuiInputBase-input {
-    padding-top: 13px;
-    padding-bottom: 13px;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding-top: 12px;
+    padding-bottom: 12px;
     font-size: 14px;
   }
 
@@ -518,10 +554,10 @@
   }
 
   .auth-close-button {
-    top: 12px;
-    right: 12px;
-    width: 36px;
-    height: 36px;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
   }
 
   .auth-close-button svg {
@@ -564,8 +600,8 @@
 
   .auth-form .MuiFormHelperText-root {
     margin-top: 4px;
-    font-size: 11px;
-    line-height: 16px;
+    font-size: 12px;
+    line-height: 17px;
   }
 
   .auth-otp-grid {

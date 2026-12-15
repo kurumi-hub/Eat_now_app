@@ -2,71 +2,65 @@
 
 import { createTheme } from "@mui/material/styles";
 
-const lightColors = {
-  primary: "#D94720",
-  primaryDark: "#B93618",
-  secondary: "#70645D",
-  accent: "#FFB84D",
-  background: "#FFF8F4",
-  surface: "#FFFFFF",
-  textPrimary: "#251D18",
-  textSecondary: "#70645D",
-  border: "#EADFD8",
-  success: "#27865C",
-  warning: "#E59A21",
-  error: "#D63A3A",
-  info: "#005F9D",
-};
+const focusRing = "0 0 0 3px rgba(255, 184, 77, 0.34)";
 
-const darkColors = {
-  ...lightColors,
-  primary: "#FF8A5B",
-  primaryDark: "#FF7043",
-  secondary: "#C8B8AF",
-  background: "#171310",
-  surface: "#241E1A",
-  textPrimary: "#FFF8F4",
-  textSecondary: "#C8B8AF",
-  border: "#493C35",
-};
-
-export function createAppTheme(mode: "light" | "dark") {
-  const colors = mode === "dark" ? darkColors : lightColors;
-  const focusRing = `0 0 0 3px ${colors.accent}55`;
-
-  return createTheme({
-  cssVariables: true,
-  palette: {
-    mode,
-    primary: {
-      main: colors.primary,
-      dark: colors.primaryDark,
-      contrastText: "#FFFFFF",
+export const appTheme = createTheme({
+  cssVariables: {
+    colorSchemeSelector: '[data-theme="%s"]',
+  },
+  defaultColorScheme: "light",
+  colorSchemes: {
+    light: {
+      palette: {
+        primary: {
+          main: "#C63A14",
+          dark: "#A82E0D",
+          contrastText: "#FFFFFF",
+        },
+        secondary: {
+          main: "#61534B",
+          contrastText: "#FFFFFF",
+        },
+        background: {
+          default: "#FFF8F4",
+          paper: "#FFFFFF",
+        },
+        text: {
+          primary: "#251D18",
+          secondary: "#61534B",
+        },
+        divider: "#E6D8CF",
+        success: { main: "#1B744D" },
+        warning: { main: "#A36200" },
+        error: { main: "#C42B2B" },
+        info: { main: "#005F9D" },
+      },
     },
-    secondary: {
-      main: colors.secondary,
-      contrastText: "#FFFFFF",
-    },
-    background: {
-      default: colors.background,
-      paper: colors.surface,
-    },
-    text: {
-      primary: colors.textPrimary,
-      secondary: colors.textSecondary,
-    },
-    divider: colors.border,
-    success: {
-      main: colors.success,
-    },
-    warning: {
-      main: colors.warning,
-    },
-    error: {
-      main: colors.error,
-    },
-    info: {
-      main: colors.info,
+    dark: {
+      palette: {
+        primary: {
+          main: "#FF8A5B",
+          dark: "#FF7043",
+          contrastText: "#1D120C",
+        },
+        secondary: {
+          main: "#CBBCB3",
+          contrastText: "#1D120C",
+        },
+        background: {
+          default: "#171310",
+          paper: "#241E1A",
+        },
+        text: {
+          primary: "#FFF8F4",
+          secondary: "#CBBCB3",
+        },
+        divider: "#493C35",
+        success: { main: "#58C996" },
+        warning: { main: "#F5B942" },
+        error: { main: "#FF8A80" },
+        info: { main: "#7BC4F7" },
+      },
     },
   },
   shape: {
@@ -143,32 +137,50 @@ export function createAppTheme(mode: "light" | "dark") {
         root: {
           minHeight: 44,
           borderRadius: 12,
-          backgroundColor: mode === "dark" ? "#2C241F" : "#FFFDFC",
+          backgroundColor: "var(--eatnow-input-bg)",
+          color: "var(--eatnow-text-primary)",
           "&:hover .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#B99180",
+            borderColor: "var(--eatnow-primary)",
           },
           "&.Mui-focused": {
             boxShadow: focusRing,
           },
           "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-            borderColor: colors.primary,
+            borderColor: "var(--eatnow-primary)",
             borderWidth: 1,
           },
         },
+        input: {
+          color: "var(--eatnow-text-primary)",
+          "&::placeholder": {
+            color: "var(--eatnow-text-secondary)",
+            opacity: 0.85,
+          },
+        },
         notchedOutline: {
-          borderColor: mode === "dark" ? "#5A4940" : "#D9C9C0",
+          borderColor: "var(--eatnow-border-strong)",
         },
       },
     },
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          color: colors.textSecondary,
+          color: "var(--eatnow-text-secondary)",
           fontSize: 13,
           lineHeight: "18px",
           fontWeight: 600,
           "&.Mui-focused": {
-            color: colors.primary,
+            color: "var(--eatnow-primary)",
+          },
+        },
+      },
+    },
+    MuiInputAdornment: {
+      styleOverrides: {
+        root: {
+          color: "var(--eatnow-text-secondary)",
+          "& .MuiSvgIcon-root": {
+            color: "var(--eatnow-text-secondary)",
           },
         },
       },
@@ -178,9 +190,9 @@ export function createAppTheme(mode: "light" | "dark") {
         root: {
           minWidth: 44,
           minHeight: 44,
-          color: "#B99180",
+          color: "var(--eatnow-border-strong)",
           "&.Mui-checked": {
-            color: colors.primary,
+            color: "var(--eatnow-primary)",
           },
           "&:focus-visible": {
             borderRadius: 8,
@@ -193,8 +205,8 @@ export function createAppTheme(mode: "light" | "dark") {
       styleOverrides: {
         root: {
           borderRadius: 16,
-          border: `1px solid ${colors.border}`,
-          boxShadow: "0 14px 34px rgba(37, 29, 24, 0.08)",
+          border: "1px solid var(--eatnow-border)",
+          boxShadow: "var(--eatnow-shadow-1)",
         },
       },
     },
@@ -232,7 +244,10 @@ export function createAppTheme(mode: "light" | "dark") {
       },
     },
   },
-  });
+});
+
+export function createAppTheme() {
+  return appTheme;
 }
 
-export default createAppTheme("light");
+export default appTheme;

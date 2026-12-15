@@ -128,18 +128,18 @@ function geminiErrorDetails(error: unknown) {
 function friendlyError(error: unknown) {
   const { message } = geminiErrorDetails(error);
   if (/abort|timeout|timed out/i.test(message)) {
-    return { code: "UPSTREAM_TIMEOUT", message: "FootBot phản hồi hơi lâu. Bạn thử lại giúp mình nhé.", retryable: true } as const;
+    return { code: "UPSTREAM_TIMEOUT", message: "FoodBot phản hồi hơi lâu. Bạn thử lại giúp mình nhé.", retryable: true } as const;
   }
   if (/429|quota|resource_exhausted/i.test(message)) {
-    return { code: "UPSTREAM_BUSY", message: "FootBot đang nhận quá nhiều câu hỏi. Bạn đợi một chút rồi thử lại nhé.", retryable: true } as const;
+    return { code: "UPSTREAM_BUSY", message: "FoodBot đang nhận quá nhiều câu hỏi. Bạn đợi một chút rồi thử lại nhé.", retryable: true } as const;
   }
   if (/FOOD_SEARCH_FAILED/i.test(message)) {
     return { code: "SEARCH_UNAVAILABLE", message: "Mình chưa tải được danh sách món. Bạn thử lại sau nhé.", retryable: true } as const;
   }
   if (/api.?key|permission|401|403/i.test(message)) {
-    return { code: "CONFIGURATION_ERROR", message: "FootBot đang được bảo trì. Vui lòng thử lại sau.", retryable: false } as const;
+    return { code: "CONFIGURATION_ERROR", message: "FoodBot đang được bảo trì. Vui lòng thử lại sau.", retryable: false } as const;
   }
-  return { code: "UPSTREAM_ERROR", message: "FootBot đang tạm gián đoạn. Bạn vui lòng thử lại nhé.", retryable: true } as const;
+  return { code: "UPSTREAM_ERROR", message: "FoodBot đang tạm gián đoạn. Bạn vui lòng thử lại nhé.", retryable: true } as const;
 }
 
 function logError(error: unknown, model: string, requestId: string) {
@@ -202,7 +202,7 @@ export async function POST(request: Request) {
   const requestId = crypto.randomUUID();
   const user = await getCurrentPublicUser();
   if (!user || user.status !== "ACTIVE") {
-    return NextResponse.json({ error: "Vui lòng đăng nhập để sử dụng FootBot." }, { status: 401 });
+    return NextResponse.json({ error: "Vui lòng đăng nhập để sử dụng FoodBot." }, { status: 401 });
   }
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -213,7 +213,7 @@ export async function POST(request: Request) {
       hasApiKey: Boolean(apiKey),
       hasModel: Boolean(model),
     });
-    return NextResponse.json({ error: "FootBot đang được bảo trì. Vui lòng thử lại sau." }, { status: 503 });
+    return NextResponse.json({ error: "FoodBot đang được bảo trì. Vui lòng thử lại sau." }, { status: 503 });
   }
 
   const declaredLength = Number(request.headers.get("content-length"));

@@ -1,8 +1,6 @@
 "use client";
 
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-import FacebookOutlinedIcon from "@mui/icons-material/FacebookOutlined";
-import InstagramIcon from "@mui/icons-material/Instagram";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import PhoneInTalkOutlinedIcon from "@mui/icons-material/PhoneInTalkOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
@@ -16,11 +14,8 @@ type SiteFooterProps = {
 
 const currentYear = new Date().getFullYear();
 
-export default function SiteFooter({ onPlaceholder }: SiteFooterProps) {
-  const showPlaceholder = (message: string) => {
-    onPlaceholder?.(message);
-  };
-
+export default function SiteFooter(props: SiteFooterProps) {
+  void props.onPlaceholder;
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
@@ -46,57 +41,28 @@ export default function SiteFooter({ onPlaceholder }: SiteFooterProps) {
           <nav className="site-footer__column" aria-label="Khám phá EatNow">
             <h2>Khám phá</h2>
             <Link href="/?home=1">Trang chủ</Link>
-            <Link href="/#featured-restaurants">Nhà hàng nổi bật</Link>
+            <Link href="/restaurants">Danh sách nhà hàng</Link>
             <Link href="/vouchers">Ưu đãi và voucher</Link>
             <Link href="/account/seller">Trở thành đối tác</Link>
           </nav>
 
           <nav className="site-footer__column" aria-label="Thông tin hỗ trợ">
             <h2>Hỗ trợ</h2>
-            <button
-              type="button"
-              onClick={() =>
-                showPlaceholder("Trung tâm trợ giúp sẽ được bổ sung sau.")
-              }
-            >
-              Trung tâm trợ giúp
-            </button>
-            <button
-              type="button"
-              onClick={() => showPlaceholder("Điều khoản sẽ được bổ sung sau.")}
-            >
-              Điều khoản sử dụng
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                showPlaceholder("Chính sách bảo mật sẽ được bổ sung sau.")
-              }
-            >
-              Chính sách bảo mật
-            </button>
+            <Link href="/help">Trung tâm trợ giúp</Link>
+            <Link href="/terms">Điều khoản sử dụng</Link>
+            <Link href="/privacy">Chính sách bảo mật</Link>
           </nav>
 
           <section className="site-footer__column site-footer__contact">
             <h2>Liên hệ</h2>
-            <button
-              type="button"
-              onClick={() =>
-                showPlaceholder("Kênh hotline sẽ được cập nhật sau.")
-              }
-            >
+            <a href="tel:19001234">
               <PhoneInTalkOutlinedIcon fontSize="small" />
-              <span>Hotline hỗ trợ</span>
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                showPlaceholder("Email hỗ trợ sẽ được cập nhật sau.")
-              }
-            >
+              <span>Hotline: 1900 1234 (07:00 – 22:00)</span>
+            </a>
+            <a href="mailto:support@eatnow.vn">
               <EmailOutlinedIcon fontSize="small" />
-              <span>Gửi yêu cầu hỗ trợ</span>
-            </button>
+              <span>support@eatnow.vn</span>
+            </a>
             <span className="site-footer__address">
               <LocationOnOutlinedIcon fontSize="small" />
               <span>EatNow luôn đồng hành cùng bạn</span>
@@ -106,26 +72,9 @@ export default function SiteFooter({ onPlaceholder }: SiteFooterProps) {
 
         <div className="site-footer__bottom">
           <p>© {currentYear} EatNow. Mọi quyền được bảo lưu.</p>
-          <div className="site-footer__socials" aria-label="Mạng xã hội EatNow">
-            <button
-              type="button"
-              aria-label="Facebook"
-              onClick={() =>
-                showPlaceholder("Facebook EatNow sẽ được cập nhật sau.")
-              }
-            >
-              <FacebookOutlinedIcon fontSize="small" />
-            </button>
-            <button
-              type="button"
-              aria-label="Instagram"
-              onClick={() =>
-                showPlaceholder("Instagram EatNow sẽ được cập nhật sau.")
-              }
-            >
-              <InstagramIcon fontSize="small" />
-            </button>
-          </div>
+          <Link href="/help" className="site-footer__help-link">
+            Cần hỗ trợ đơn hàng? Xem hướng dẫn →
+          </Link>
         </div>
       </div>
     </footer>

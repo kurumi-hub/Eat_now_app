@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 
@@ -8,24 +8,19 @@ import {
   ACCOUNT_PREFERENCES_CHANGED_EVENT,
   applyAccountPreferences,
   readStoredAccountPreferences,
-  resolveAccountTheme,
   type StoredAccountPreferences,
 } from "@/utils/accountPreferences";
-import { createAppTheme } from "./theme";
+import { appTheme } from "./theme";
 
 type AppThemeProviderProps = {
   children: ReactNode;
 };
 
 export default function AppThemeProvider({ children }: AppThemeProviderProps) {
-  const [mode, setMode] = useState<"light" | "dark">("light");
-  const theme = useMemo(() => createAppTheme(mode), [mode]);
-
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const sync = (preferences = readStoredAccountPreferences()) => {
       applyAccountPreferences(preferences);
-      setMode(resolveAccountTheme(preferences.theme));
     };
     const handlePreferenceChange = (event: Event) => {
       sync((event as CustomEvent<StoredAccountPreferences>).detail);
@@ -52,7 +47,7 @@ export default function AppThemeProvider({ children }: AppThemeProviderProps) {
   }, []);
 
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={appTheme}>
       <CssBaseline enableColorScheme />
       {children}
     </ThemeProvider>

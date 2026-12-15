@@ -51,9 +51,20 @@ export default function PreferenceSettings() {
       {saved ? <Alert severity="success" onClose={() => setSaved(false)}>Đã lưu cài đặt trên thiết bị này.</Alert> : null}
       {displayNotice ? <Alert severity="success" onClose={() => setDisplayNotice("")}>{displayNotice}</Alert> : null}
       <section className="settings-card" aria-labelledby="language-settings-title">
-        <SettingsHeading icon={<LanguageOutlinedIcon />} title="Ngôn ngữ" description="Chọn ngôn ngữ sử dụng trên EatNow." id="language-settings-title" />
-        <FormControl fullWidth size="small"><InputLabel id="language-label">Ngôn ngữ</InputLabel><Select labelId="language-label" label="Ngôn ngữ" value={preferences.language} onChange={(event) => updateDisplayPreference("language", event.target.value as Preferences["language"])}><MenuItem value="vi">Tiếng Việt</MenuItem><MenuItem value="en">English</MenuItem></Select></FormControl>
-        <p className="settings-immediate-note">Thay đổi được áp dụng ngay, không cần bấm lưu.</p>
+        <SettingsHeading icon={<LanguageOutlinedIcon />} title="Ngôn ngữ" description="Ngôn ngữ hiển thị trên EatNow." id="language-settings-title" />
+        <FormControl fullWidth size="small">
+          <InputLabel id="language-label">Ngôn ngữ</InputLabel>
+          <Select
+            labelId="language-label"
+            label="Ngôn ngữ"
+            value="vi"
+            onChange={(event) => updateDisplayPreference("language", event.target.value as Preferences["language"])}
+          >
+            <MenuItem value="vi">Tiếng Việt</MenuItem>
+            <MenuItem value="en" disabled>English (Sắp ra mắt)</MenuItem>
+          </Select>
+        </FormControl>
+        <p className="settings-immediate-note">EatNow hiện hỗ trợ đầy đủ tiếng Việt; bản tiếng Anh đang được hoàn thiện.</p>
       </section>
       <section className="settings-card" aria-labelledby="appearance-settings-title">
         <SettingsHeading icon={<DarkModeOutlinedIcon />} title="Giao diện" description="Chọn cách EatNow hiển thị trên thiết bị này." id="appearance-settings-title" />

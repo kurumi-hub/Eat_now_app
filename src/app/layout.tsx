@@ -20,14 +20,16 @@ import "@/styles/chat.css";
 
 const baloo = Baloo_2({
   variable: "--font-baloo",
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-be-vietnam",
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {

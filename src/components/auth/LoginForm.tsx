@@ -7,10 +7,8 @@ import {
   Button,
   Checkbox,
   CircularProgress,
-  Divider,
   FormControlLabel,
   InputAdornment,
-  Snackbar,
   Stack,
   TextField,
   Typography,
@@ -18,16 +16,15 @@ import {
 import NextLink from "next/link";
 import {
   useActionState,
+  useId,
   useMemo,
   useState,
   type FormEvent,
-  type SyntheticEvent,
 } from "react";
 
 import { login } from "@/app/auth/actions";
 import { validateLoginValues } from "@/utils/validation";
 
-import OAuthButtons from "./OAuthButtons";
 import PasswordField from "./PasswordField";
 
 type LoginFormProps = {
@@ -37,17 +34,13 @@ type LoginFormProps = {
   initialError?: string;
 };
 
-type SnackbarState = {
-  open: boolean;
-  message: string;
-};
-
 export default function LoginForm({
   initialEmail = "",
   nextPath = "",
   statusMessage = "",
   initialError = "",
 }: LoginFormProps) {
+  const passwordInputId = useId();
   const [state, formAction, pending] = useActionState(login, null);
   const [values, setValues] = useState({
     email: initialEmail,
@@ -56,10 +49,6 @@ export default function LoginForm({
   });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [didSubmit, setDidSubmit] = useState(false);
-  const [snackbar, setSnackbar] = useState<SnackbarState>({
-    open: false,
-    message: "",
-  });
 
   const validation = useMemo(() => validateLoginValues(values), [values]);
   const isSubmitDisabled =
@@ -93,24 +82,6 @@ export default function LoginForm({
     if (pending || !validation.isValid) {
       event.preventDefault();
     }
-  };
-
-  const handleOAuthPlaceholder = () => {
-    setSnackbar({
-      open: true,
-      message: "Đăng nhập mạng xã hội đang được hoàn thiện.",
-    });
-  };
-
-  const handleSnackbarClose = (
-    _event?: SyntheticEvent | Event,
-    reason?: string
-  ) => {
-    if (reason === "clickaway") {
-      return;
-    }
-
-    setSnackbar((current) => ({ ...current, open: false }));
   };
 
   return (
@@ -165,9 +136,9 @@ export default function LoginForm({
 
           <Box>
             <Box className="auth-field-row">
-              <Typography component="span" className="auth-field-label">
+              <label htmlFor={passwordInputId} className="auth-field-label">
                 Mật khẩu
-              </Typography>
+              </label>
               <NextLink
                 className="auth-inline-link"
                 href={`/forgot-password${
@@ -180,7 +151,7 @@ export default function LoginForm({
               </NextLink>
             </Box>
             <PasswordField
-              label=""
+              id={passwordInputId}
               name="password"
               value={values.password}
               onChange={handleTextChange}
@@ -218,30 +189,8 @@ export default function LoginForm({
               Đăng ký ngay
             </NextLink>
           </Typography>
-
-          <Divider>
-            <Typography variant="caption" color="text.secondary">
-              Hoặc đăng nhập với
-            </Typography>
-          </Divider>
-
-          <OAuthButtons
-            providers={["Google", "Apple"]}
-            onPlaceholder={handleOAuthPlaceholder}
-          />
         </Stack>
       </Box>
-
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={2600}
-        onClose={handleSnackbarClose}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      >
-        <Alert severity="info" variant="filled" onClose={handleSnackbarClose}>
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
     </>
   );
 }

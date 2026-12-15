@@ -7,6 +7,7 @@ import {
   Button,
   Checkbox,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogTitle,
   Divider,
@@ -142,18 +143,17 @@ export default function FoodOptionsModal({
       note: note.trim() || undefined,
       quantity,
     });
-    onClose();
   }
 
   if (!food) return null;
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-      <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <Typography variant="h6" component="span">
+      <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+        <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
           {food.name}
         </Typography>
-        <IconButton onClick={onClose} size="small">
+        <IconButton onClick={onClose} size="small" aria-label="Đóng hộp thoại tùy chọn món">
           <CloseOutlinedIcon />
         </IconButton>
       </DialogTitle>
@@ -259,25 +259,39 @@ export default function FoodOptionsModal({
           minRows={2}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          sx={{ mb: 2 }}
         />
+      </DialogContent>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <DialogActions
+        sx={{
+          px: 3,
+          py: 2,
+          flexDirection: "column",
+          alignItems: "stretch",
+          gap: 1.5,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             Số lượng
           </Typography>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <IconButton
               size="small"
+              aria-label="Giảm số lượng"
               disabled={quantity <= 1}
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             >
               <RemoveOutlinedIcon fontSize="small" />
             </IconButton>
-            <Typography variant="body1" sx={{ minWidth: 24, textAlign: "center" }}>
+            <Typography variant="body1" sx={{ minWidth: 28, textAlign: "center", fontWeight: 700 }}>
               {quantity}
             </Typography>
-            <IconButton size="small" onClick={() => setQuantity((q) => q + 1)}>
+            <IconButton
+              size="small"
+              aria-label="Tăng số lượng"
+              onClick={() => setQuantity((q) => q + 1)}
+            >
               <AddOutlinedIcon fontSize="small" />
             </IconButton>
           </div>
@@ -289,11 +303,11 @@ export default function FoodOptionsModal({
           size="large"
           disabled={!canConfirm}
           onClick={handleConfirm}
-          sx={{ mt: 3 }}
+          sx={{ ml: "0 !important" }}
         >
           Thêm vào giỏ · {formatPrice(unitPrice * quantity)}
         </Button>
-      </DialogContent>
+      </DialogActions>
     </Dialog>
   );
 }

@@ -1,25 +1,50 @@
 :root {
-  --eatnow-primary: #d94720;
-  --eatnow-primary-dark: #b93618;
-  --eatnow-secondary: #70645d;
+  /* Core brand & semantic tokens (WCAG AA verified >= 4.5:1) */
+  --eatnow-primary: #c63a14;
+  --eatnow-primary-dark: #a82e0d;
+  --eatnow-on-primary: #ffffff;
+  --eatnow-secondary: #61534b;
   --eatnow-accent: #ffb84d;
+
+  /* Surfaces & ground */
   --eatnow-background: #fff8f4;
   --eatnow-surface: #ffffff;
-  --eatnow-text-primary: #251d18;
-  --eatnow-text-secondary: #70645d;
-  --eatnow-border: #eadfd8;
-  --eatnow-success: #27865c;
-  --eatnow-warning: #e59a21;
-  --eatnow-error: #d63a3a;
-  --eatnow-info: #005f9d;
+  --eatnow-surface-subtle: #f5efea;
+  --eatnow-surface-tint: #fff1e9;
+  --eatnow-surface-elevated: #ffffff;
+  --eatnow-header-bg: rgba(255, 248, 244, 0.94);
+  --eatnow-input-bg: #ffffff;
+  --eatnow-skeleton-bg: #ede5df;
+  --eatnow-skeleton-shimmer: rgba(255, 255, 255, 0.72);
 
+  /* Ink & borders */
+  --eatnow-text-primary: #251d18;
+  --eatnow-text-secondary: #61534b;
+  --eatnow-border: #e6d8cf;
+  --eatnow-border-strong: #c9b3a7;
+  --eatnow-divider: var(--eatnow-border);
+  --color-primary: var(--eatnow-primary);
+
+  /* Status tokens */
+  --eatnow-success: #1b744d;
+  --eatnow-success-soft: #dff5e8;
+  --eatnow-warning: #a36200;
+  --eatnow-warning-soft: #fff2d6;
+  --eatnow-error: #c42b2b;
+  --eatnow-error-soft: #ffebe9;
+  --eatnow-info: #005f9d;
+  --eatnow-info-soft: #e6f3ff;
+
+  /* Radii (including legacy aliases used by routes.css) */
   --eatnow-radius-small: 8px;
   --eatnow-radius-control: 12px;
   --eatnow-radius-card: 16px;
   --eatnow-radius-large-card: 20px;
+  --eatnow-radius-large: var(--eatnow-radius-large-card);
   --eatnow-radius-dialog: 24px;
   --eatnow-radius-pill: 999px;
 
+  /* Spacing scale */
   --eatnow-space-1: 4px;
   --eatnow-space-2: 8px;
   --eatnow-space-3: 12px;
@@ -32,9 +57,17 @@
   --eatnow-space-10: 80px;
   --eatnow-space-11: 96px;
 
-  --eatnow-shadow-1: 0 14px 34px rgba(37, 29, 24, 0.08);
+  /* Elevation */
+  --eatnow-shadow-1: 0 12px 28px rgba(37, 29, 24, 0.08);
   --eatnow-shadow-2: 0 18px 42px rgba(37, 29, 24, 0.12);
   --eatnow-shadow-3: 0 24px 64px rgba(37, 29, 24, 0.16);
+  --eatnow-shadow-sm: var(--eatnow-shadow-1);
+  --eatnow-shadow-lg: var(--eatnow-shadow-2);
+
+  /* Hero scrim (rich warm espresso editorial overlay for high-contrast white copy in both modes) */
+  --eatnow-hero-scrim-start: rgba(20, 12, 8, 0.88);
+  --eatnow-hero-scrim-mid: rgba(20, 12, 8, 0.62);
+  --eatnow-hero-scrim-end: rgba(20, 12, 8, 0.08);
 
   --background: var(--eatnow-background);
   --foreground: var(--eatnow-text-primary);
@@ -43,12 +76,46 @@
 html[data-theme="dark"] {
   --eatnow-primary: #ff8a5b;
   --eatnow-primary-dark: #ff7043;
-  --eatnow-secondary: #c8b8af;
+  --eatnow-on-primary: #1d120c;
+  --eatnow-secondary: #cbbcb3;
+  --eatnow-accent: #ffb84d;
+
   --eatnow-background: #171310;
   --eatnow-surface: #241e1a;
+  --eatnow-surface-subtle: #2f2621;
+  --eatnow-surface-tint: #38261e;
+  --eatnow-surface-elevated: #2c241f;
+  --eatnow-header-bg: rgba(23, 19, 16, 0.92);
+  --eatnow-input-bg: #2c241f;
+  --eatnow-skeleton-bg: #322923;
+  --eatnow-skeleton-shimmer: rgba(255, 248, 244, 0.08);
+
   --eatnow-text-primary: #fff8f4;
-  --eatnow-text-secondary: #c8b8af;
+  --eatnow-text-secondary: #cbbcb3;
   --eatnow-border: #493c35;
+  --eatnow-border-strong: #645349;
+  --eatnow-divider: var(--eatnow-border);
+  --color-primary: var(--eatnow-primary);
+
+  --eatnow-success: #58c996;
+  --eatnow-success-soft: rgba(39, 134, 92, 0.22);
+  --eatnow-warning: #f5b942;
+  --eatnow-warning-soft: rgba(229, 154, 33, 0.22);
+  --eatnow-error: #ff8a80;
+  --eatnow-error-soft: rgba(214, 58, 58, 0.24);
+  --eatnow-info: #7bc4f7;
+  --eatnow-info-soft: rgba(0, 95, 157, 0.24);
+
+  --eatnow-shadow-1: 0 12px 28px rgba(0, 0, 0, 0.34);
+  --eatnow-shadow-2: 0 18px 42px rgba(0, 0, 0, 0.44);
+  --eatnow-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.56);
+  --eatnow-shadow-sm: var(--eatnow-shadow-1);
+  --eatnow-shadow-lg: var(--eatnow-shadow-2);
+
+  --eatnow-hero-scrim-start: rgba(16, 10, 7, 0.92);
+  --eatnow-hero-scrim-mid: rgba(16, 10, 7, 0.68);
+  --eatnow-hero-scrim-end: rgba(16, 10, 7, 0.12);
+
   --background: var(--eatnow-background);
   --foreground: var(--eatnow-text-primary);
 }

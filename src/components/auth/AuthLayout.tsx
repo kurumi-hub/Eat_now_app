@@ -1,5 +1,4 @@
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
-import { Box, Paper } from "@mui/material";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 
@@ -48,7 +47,7 @@ export default async function AuthLayout({
 
   return (
     <main className="auth-page">
-      <Paper component="section" className={`auth-card auth-card--${variant}`}>
+      <section className={`auth-card auth-card--${variant}`}>
         <NextLink
           href="/"
           className="auth-close-button"
@@ -58,11 +57,11 @@ export default async function AuthLayout({
           <CloseOutlinedIcon />
         </NextLink>
         <AuthBrandPanel {...brandProps} />
-        <Box className="auth-form-panel">
+        <div className="auth-form-panel">
           <AuthBrandPanel {...brandProps} compact />
-          <Box className="auth-form-content">{children}</Box>
-        </Box>
-      </Paper>
+          <div className="auth-form-content">{children}</div>
+        </div>
+      </section>
     </main>
   );
 }

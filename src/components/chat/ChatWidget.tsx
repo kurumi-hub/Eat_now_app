@@ -87,7 +87,7 @@ function greetingMessage(time = formatTime()): ChatMessage {
   return {
     id: "greeting",
     role: "assistant",
-    content: "Xin chào! Mình là **FootBot** 🍜. Hôm nay bạn muốn ăn gì?",
+    content: "Xin chào! Mình là **FoodBot** 🍜. Hôm nay bạn muốn ăn gì?",
     time,
   };
 }
@@ -350,10 +350,10 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
 
       if (!response.ok) {
         const payload = await response.json().catch(() => null) as { error?: string } | null;
-        throw new Error(payload?.error || "Không thể kết nối với FootBot.");
+        throw new Error(payload?.error || "Không thể kết nối với FoodBot.");
       }
 
-      if (!response.body) throw new Error("Phản hồi từ FootBot không hợp lệ.");
+      if (!response.body) throw new Error("Phản hồi từ FoodBot không hợp lệ.");
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -401,9 +401,9 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
     } catch (error) {
       if (controller.signal.aborted) return;
       const receivedMessage = error instanceof Error ? error.message : "";
-      const errorMessage = /^(FootBot|Vui lòng|Bạn đang|Không thể|Phản hồi)/.test(receivedMessage)
+      const errorMessage = /^(FoodBot|Vui lòng|Bạn đang|Không thể|Phản hồi)/.test(receivedMessage)
         ? receivedMessage
-        : "FootBot đang tạm gián đoạn. Bạn vui lòng thử lại nhé.";
+        : "FoodBot đang tạm gián đoạn. Bạn vui lòng thử lại nhé.";
       setMessages((current) => current.map((message) =>
         message.id === assistantMessage.id
           ? { ...message, content: errorMessage, failed: true }
@@ -455,7 +455,7 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
   return (
     <div className="eatnow-assistant">
       {isOpen ? (
-        <section className="assistant-panel" aria-label="FootBot">
+        <section className="assistant-panel" aria-label="FoodBot">
           <header className="assistant-header">
             <div className="assistant-brand">
               <span className="assistant-avatar" aria-hidden="true">
@@ -463,7 +463,7 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
                 <i />
               </span>
               <div>
-                <strong>Trợ lý FootBot AI</strong>
+                <strong>Trợ lý FoodBot AI</strong>
                 <span><i /> Gợi ý món ngon và giải đáp</span>
               </div>
             </div>
@@ -478,7 +478,7 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
                   <RestartAltRoundedIcon fontSize="small" />
                 </button>
               ) : null}
-              <button type="button" onClick={() => setIsOpen(false)} aria-label="Đóng FootBot">
+              <button type="button" onClick={() => setIsOpen(false)} aria-label="Đóng FoodBot">
                 <CloseRoundedIcon fontSize="small" />
               </button>
             </div>
@@ -542,7 +542,7 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
                   value={input}
                   onChange={(event) => setInput(event.target.value.slice(0, 2_000))}
                   onKeyDown={handleKeyDown}
-                  placeholder="Hỏi FootBot bất cứ điều gì..."
+                  placeholder="Hỏi FoodBot bất cứ điều gì..."
                   rows={1}
                   disabled={isSending}
                   aria-label="Tin nhắn"
@@ -565,7 +565,7 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
               </span>
               <div>
                 <div className="assistant-bubble">
-                  Xin chào! Mình là <strong>FootBot</strong> 🍜. Đăng nhập để mình giúp bạn chọn món và sử dụng EatNow nhé.
+                  Xin chào! Mình là <strong>FoodBot</strong> 🍜. Đăng nhập để mình giúp bạn chọn món và sử dụng EatNow nhé.
                 </div>
                 <Link href={loginHref}>Đăng nhập để trò chuyện</Link>
               </div>
@@ -613,11 +613,11 @@ export default function ChatWidget({ isAuthenticated }: ChatWidgetProps) {
         type="button"
         className={`assistant-launcher${isOpen ? " is-open" : ""}`}
         onClick={() => setIsOpen((open) => !open)}
-        aria-label={isOpen ? "Đóng FootBot" : "Mở FootBot"}
+        aria-label={isOpen ? "Đóng FoodBot" : "Mở FoodBot"}
         aria-expanded={isOpen}
       >
         {isOpen ? <CloseRoundedIcon /> : <ChatRoundedIcon />}
-        {!isOpen ? <span>Trợ lý FootBot</span> : null}
+        {!isOpen ? <span>Trợ lý FoodBot</span> : null}
       </button>
     </div>
   );

@@ -42,7 +42,7 @@ function scope(voucher: PublicVoucher) {
   if (voucher.targetScope === "restaurant") return voucher.targets.length
     ? `Áp dụng tại ${voucher.targets.map((target) => target.name).join(", ")}`
     : "Áp dụng tại nhà hàng phát hành";
-  if (voucher.targetScope === "category") return `Cho category: ${voucher.targets.map((target) => target.name).join(", ")}`;
+  if (voucher.targetScope === "category") return `Áp dụng cho danh mục: ${voucher.targets.map((target) => target.name).join(", ")}`;
   return `Cho món: ${voucher.targets.map((target) => target.name).join(", ")}`;
 }
 
@@ -87,7 +87,7 @@ export default function VoucherPage({ data, isAuthenticated }: {
 
   const claim = (voucher: PublicVoucher) => {
     if (!isAuthenticated) {
-      router.push("/login?redirect=/vouchers");
+      router.push("/login?next=/vouchers");
       return;
     }
     if (!voucher.canClaim) {
@@ -115,10 +115,10 @@ export default function VoucherPage({ data, isAuthenticated }: {
   return <div className="voucher-page"><main className="voucher-main">
     <section className="voucher-hero"><div className="voucher-hero__content"><span className="voucher-hero__eyebrow">Kho ưu đãi cá nhân</span><h1>Nhận trước, dùng đúng lúc</h1><p>Voucher tự động luôn khả dụng. Voucher giới hạn cần được nhận vào kho trước khi thanh toán.</p></div><div className="voucher-hero__visual" aria-hidden="true"><LocalOfferOutlinedIcon /><strong>{availableWallet.length}</strong></div></section>
 
-    <nav className="voucher-tabs" aria-label="Kho voucher">
-      <button className={tab === "discover" ? "is-active" : ""} onClick={() => setTab("discover")}><span>Khám phá</span><small>{data.discover.length}</small></button>
-      <button className={tab === "wallet" ? "is-active" : ""} onClick={() => setTab("wallet")}><span>Kho của tôi</span><small>{availableWallet.length}</small></button>
-      <button className={tab === "history" ? "is-active" : ""} onClick={() => setTab("history")}><span>Đã dùng / Hết hạn</span><small>{walletHistory.length}</small></button>
+    <nav className="voucher-tabs" role="tablist" aria-label="Kho voucher">
+      <button type="button" role="tab" aria-selected={tab === "discover"} className={tab === "discover" ? "is-active" : ""} onClick={() => setTab("discover")}><span>Khám phá</span><small>{data.discover.length}</small></button>
+      <button type="button" role="tab" aria-selected={tab === "wallet"} className={tab === "wallet" ? "is-active" : ""} onClick={() => setTab("wallet")}><span>Kho của tôi</span><small>{availableWallet.length}</small></button>
+      <button type="button" role="tab" aria-selected={tab === "history"} className={tab === "history" ? "is-active" : ""} onClick={() => setTab("history")}><span>Đã dùng / Hết hạn</span><small>{walletHistory.length}</small></button>
     </nav>
 
     <section className="voucher-toolbar" aria-label="Tìm và lọc voucher"><div className="voucher-search-bar"><SearchOutlinedIcon className="voucher-search-icon" /><input type="search" value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") applySearch(); }} placeholder="Tìm voucher hoặc nhập mã ưu đãi" className="voucher-search-input" /><button className="voucher-apply-button" type="button" onClick={applySearch}>Kiểm tra mã</button></div><div className="voucher-filters">{FILTERS.map((item) => <button key={item.id} type="button" className={`voucher-filter-chip ${filter === item.id ? "is-active" : ""}`} onClick={() => setFilter(item.id)}>{item.label}</button>)}</div></section>

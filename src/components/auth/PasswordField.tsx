@@ -27,6 +27,13 @@ export default function PasswordField({
     setIsVisible((current) => !current);
   };
 
+  const labelText = typeof props.label === "string" ? props.label.trim() : "";
+  const resolvedAriaLabel = labelText
+    ? labelText
+    : props.id
+      ? undefined
+      : props.placeholder?.trim() || "Mật khẩu";
+
   return (
     <TextField
       {...props}
@@ -36,10 +43,7 @@ export default function PasswordField({
       slotProps={{
         ...slotProps,
         htmlInput: {
-          "aria-label":
-            typeof props.label === "string"
-              ? props.label
-              : props.name || "Mật khẩu",
+          ...(resolvedAriaLabel ? { "aria-label": resolvedAriaLabel } : {}),
           ...slotProps?.htmlInput,
         },
         input: {
